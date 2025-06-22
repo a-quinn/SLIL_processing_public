@@ -134,10 +134,23 @@ def checkBaseOutputFoldersExist(experiments):
 
     outputFolders()
 
+def setPaths(modelInfo):
+    # use incase paths change in pickels
+    experimentID = modelInfo['experimentID']
+    dataInputDir = project_data_root() + r'\data_cleaned'
+    modelInfo['rootFolder'] = project_data_root()
+    modelInfo['rootModelFolder'] = modelInfo['rootFolder'] + r'\models_3_matic'
+    modelInfo['modelFolder'] = modelInfo['rootModelFolder'] + r'\\' + experimentID
+    modelInfo['graphicsInputDir'] = project_data_root() + r'\graphics_input'
+    modelInfo['dataInputDir'] = dataInputDir + '\\' + experimentID + r'\vel 10 acc 10 dec 10 jer 3.6'
+    modelInfo['dataOutputDir'] = outputFolderPath() + '\\' + experimentID
+
+    modelInfo['3_matic_file'] = modelInfo['modelFolder'] + r'\version2.mxp'
+    return modelInfo
+
 def load(experimentID = '11535'):
 
     experimentID = str(experimentID)
-    dataInputDir = project_data_root() + r'\data_cleaned'
 
     # default values
     modelInfo = {
@@ -153,14 +166,7 @@ def load(experimentID = '11535'):
         'otherHandBones': []
     }
     
-    modelInfo['rootFolder'] = project_data_root()
-    modelInfo['rootModelFolder'] = modelInfo['rootFolder'] + r'\models_3_matic'
-    modelInfo['modelFolder'] = modelInfo['rootModelFolder'] + r'\\' + experimentID
-    modelInfo['graphicsInputDir'] = project_data_root() + r'\graphics_input'
-    modelInfo['dataInputDir'] = dataInputDir + '\\' + experimentID + r'\vel 10 acc 10 dec 10 jer 3.6'
-    modelInfo['dataOutputDir'] = outputFolderPath() + '\\' + experimentID
-
-    modelInfo['3_matic_file'] = modelInfo['modelFolder'] + r'\version2.mxp'
+    modelInfo = setPaths(modelInfo)
 
     modelInfo['currentModel'] = 'normal'
     modelInfo['isLeftHand'] = False

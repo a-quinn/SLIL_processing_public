@@ -5,6 +5,9 @@ from os.path import exists
 
 def loadCache(fileName, check_exists=True):
     file_path = dc.outputFolders()['pickles'] + '\\' + fileName
+    if not file_path.endswith('.pkl'):
+        file_path += '.pkl'
+        
     # this is a new argument, there shouldn't be a case this is
     # needed. Remove in future
     if check_exists:
@@ -18,10 +21,16 @@ def loadCache(fileName, check_exists=True):
 
 
 def saveCache(varToSave, fileName):
+    
+    if not fileName.endswith('.pkl'):
+        fileName += '.pkl'
     dump(varToSave, open(dc.outputFolders()['pickles'] + '\\' + fileName,'wb'))
 
 def deleteCache(fileName):
     filePath = dc.outputFolders()['pickles'] + '\\' + fileName
+    # add .pkl to the file name
+    if not filePath.endswith('.pkl'):
+        filePath += '.pkl'
     if exists(filePath):
         remove(filePath)
 

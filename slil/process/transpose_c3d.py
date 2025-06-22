@@ -35,6 +35,7 @@ def run(experiments, models, runOnlyOne = False, runWithRay = True, clusterAddre
                         "*.m", \
                         "**/__pycache__", \
                         #"./*.*",
+                        ".git/*",
                         ],
                     }, \
                 ignore_reinit_error=True,

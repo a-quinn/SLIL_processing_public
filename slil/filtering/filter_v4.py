@@ -293,9 +293,12 @@ def run(experiments, models, runOnlyOne = False, clusterAddress = ''):
                     "*.pptx", \
                     "*.xlsx", \
                     "*.log", \
+                    "*.STL", \
                     "*.m", \
                     "**/__pycache__", \
                     #"./*.*",
+                    "/.slil/*",
+                    ".git/*",
                     ],
                 }, \
             ignore_reinit_error=True,

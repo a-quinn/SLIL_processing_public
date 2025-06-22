@@ -1,5 +1,6 @@
 import slil.plotting.plots as pfp
 from slil.common.cache import loadOnlyExps
+from slil.common.data_configs import setPaths
 
 def generateIndividualGraphics(experiments, localParallel = True):
     
@@ -33,19 +34,20 @@ def generateIndividualGraphics(experiments, localParallel = True):
 
 
 def _generate(modelInfo):
+    modelInfo = setPaths(modelInfo)
     dataUR = modelInfo['dataUR']
     dataFE = modelInfo['dataFE']
     
     #pfp.deleteAllPreviousCache(modelInfo['experimentID'])
 
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = True)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = True)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = False)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = False)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = True, isMeanSD = True)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = True, isMeanSD = True)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = False, isMeanSD = True)
-    #pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = False, isMeanSD = True)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = True)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = True)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = False)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = False)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = True, isMeanSD = True)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = True, isMeanSD = True)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataUR, ScaRel2Lun = False, isMeanSD = True)
+    pfp.plotKinematicsBreakDownSD_RelativeToMet(modelInfo, dataFE, ScaRel2Lun = False, isMeanSD = True)
 
     pfp.plotSLILGapvWristAngle(modelInfo, dataUR, isMeanSD = False)
     pfp.plotSLILGapvWristAngle(modelInfo, dataFE, isMeanSD = False)
